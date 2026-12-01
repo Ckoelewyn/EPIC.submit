@@ -1214,6 +1214,12 @@ class PackageService:  # pylint: disable=too-many-public-methods
             else:
                 package.status = [PackageStatus.ACKNOWLEDGED.value]
             session.add(package)
+            ActivityLogService.log_activity(
+                entity_id=package.version.original_package_id if package.version else package.id,
+                action=ActivityActionType.ACKNOWLEDGED.value,
+                entity_version=package.version.version if package.version else 1,
+                session=session
+            )
             if package.type.name != PackageTypeEnum.MANAGEMENT_PLAN.value:
                 SubmitEmailQueueService.queue_package_email(
                     package.id,
