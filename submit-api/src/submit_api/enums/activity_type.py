@@ -35,6 +35,7 @@ class ActivityActionType(enum.Enum):
     SUBMITTED_TO_EAO = "Submitted to EAO"
     WITHDRAWN = "Package Withdrawn"
     UPDATED_SUBMISSION = "Updated Submission"
+    ACKNOWLEDGED = "Acknowledged"
     START_CONSULTATION_CHECK = "Start Consultation Check"
     UPDATE_REQUESTED = "Update Requested"
     PASSED_CONSULTATION_CHECK = "Passed Consultation Check"
