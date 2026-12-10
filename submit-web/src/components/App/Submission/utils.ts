@@ -10,6 +10,9 @@ import { MISSING_SECTION_FILE_MESSAGE } from "./messages";
 
 export { orderDocumentsBySortOrder } from "@/utils/submissionDocuments";
 
+/** Whether the item is labelled "(optional)": the package type does not require it. */
+export const isOptionalSubmissionItem = (item: { is_required?: boolean }) =>
+  item.is_required === false;
 export const isOfficialMainPackage = (
   type: Pick<PackageType, "mandatory">,
 ): boolean => type.mandatory;
